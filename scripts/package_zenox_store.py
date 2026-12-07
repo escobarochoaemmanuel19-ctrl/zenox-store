@@ -23,7 +23,9 @@ def distribution_paths(app):
              if p.is_file() and all(not part.startswith(".") for part in p.relative_to(upstream).parts)}
     files.update(["opt/firefox/zenox.env", "opt/firefox/defaults/pref/zenox.js",
                   "opt/firefox/distribution/policies.json", "tmp/ffprof/README.TXT",
-                  "tmp/ffprof/compatibility.ini", "tmp/ffprof/startupCache/"])
+                  "tmp/ffprof/compatibility.ini", "tmp/ffprof/startupCache/",
+                  # Sound (scripts/stage_firefox.py): apulse's libpulse.so.0.
+                  "usr/lib/x86_64-linux-gnu/libpulse.so.0", "usr/share/doc/apulse/copyright"])
     return files
 
 

@@ -10,6 +10,13 @@ loads files on demand). Zenox-specific configuration is added next to it:
 * distribution/policies.json enterprise policies: no updates, telemetry or first-run pages
 * FIREFOX.APP                desktop shortcut on the volume root
 
+Sound: Mozilla's build plays only through PulseAudio (its libasound use is
+WebMIDI). apulse (Ubuntu jammy, pinned SHA-256) provides libpulse.so.0 on top
+of ALSA, staged at /usr/lib/x86_64-linux-gnu (always on the launcher's
+LD_LIBRARY_PATH). ALSA's default PCM is the kernel's /dev/zenox-pcm
+(/usr/share/alsa/alsa.conf is served by kernel/src/syscall.rs), which plays on
+the selected output: HDA, USB audio or Bluetooth.
+
 Usage:
   python3 scripts/stage_firefox.py                 # verify, extract, stage into build/esp
   python3 scripts/stage_firefox.py --usb /Volumes/ZENOX   # also sync changed files to the USB
@@ -21,7 +28,9 @@ import hashlib
 import json
 import os
 import shutil
+import socket
 import subprocess
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +45,18 @@ GUEST_DIR = Path("COMPAT/LINUX/opt/firefox")
 PROFILE_DIR = Path("COMPAT/LINUX/tmp/ffprof")
 GUEST_EXE = "/compat/linux/opt/firefox/firefox-bin"
 GUEST_PROFILE = "/tmp/ffprof"
+APULSE = {
+    "package": "apulse",
+    "version": "0.1.13-2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/apulse/apulse_0.1.13-2_amd64.deb",
+    "sha256": "447402d6d6629022981a98f3f0719ecf328fee370282257cdc31c303c3b47712",
+    "size": 44614,
+}
+# Paths under COMPAT/LINUX; scripts/package_zenox_store.py ships the same ones.
+APULSE_FILES = {
+    "usr/lib/x86_64-linux-gnu/apulse/libpulse.so.0": "usr/lib/x86_64-linux-gnu/libpulse.so.0",
+    "usr/share/doc/apulse/copyright": "usr/share/doc/apulse/copyright",
+}
 
 # Zenox implements neither seccomp-bpf nor namespaces: every Firefox sandbox stays off.
 ZENOX_ENV = """\
@@ -132,6 +153,9 @@ pref("toolkit.telemetry.enabled", false);
 pref("toolkit.telemetry.unified", false);
 pref("app.normandy.enabled", false);
 pref("intl.locale.requested", "es-MX");
+// Sound: cubeb in the content process itself, through apulse's libpulse.so.0
+// (ALSA, /dev/zenox-pcm). The audioipc server in the parent is not needed.
+pref("media.cubeb.sandbox", false);
 """
 
 POLICIES = {
@@ -176,6 +200,45 @@ def verify_tarball() -> None:
                      if line.endswith(wanted)), None)
     if expected is None or expected != sha512(TARBALL):
         raise SystemExit("El SHA-512 del tarball no coincide con SHA512SUMS de Mozilla.")
+
+
+def sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def fetch_apulse() -> Path:
+    """The pinned apulse .deb, downloaded once into build/firefox-esr/download."""
+    archive = WORK / "download" / APULSE["url"].rsplit("/", 1)[1]
+    if not archive.is_file():
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        socket.setdefaulttimeout(20)
+        temporary = archive.with_suffix(".download")
+        urllib.request.urlretrieve(APULSE["url"], temporary)
+        if sha256(temporary) != APULSE["sha256"]:
+            temporary.unlink()
+            raise SystemExit("SHA-256 de apulse no coincide.")
+        temporary.replace(archive)
+    if sha256(archive) != APULSE["sha256"]:
+        raise SystemExit(f"SHA-256 de {archive} no coincide.")
+    return archive
+
+
+def stage_apulse() -> None:
+    tree = WORK / "apulse"
+    stamp = tree / ".zenox-sha256"
+    if not stamp.is_file() or stamp.read_text() != APULSE["sha256"]:
+        archive = fetch_apulse()
+        shutil.rmtree(tree, ignore_errors=True)
+        tree.mkdir(parents=True)
+        subprocess.run(["ar", "-x", str(archive)], cwd=tree, check=True)
+        payload = next(tree.glob("data.tar.*"))
+        subprocess.run(["tar", "-xf", payload.name], cwd=tree, check=True)
+        stamp.write_text(APULSE["sha256"])
+    for src, dst in APULSE_FILES.items():
+        target = ESP / "COMPAT/LINUX" / dst
+        if not target.is_file() or target.read_bytes() != (tree / src).read_bytes():
+            copy_data(tree / src, target)
 
 
 def extract() -> Path:
@@ -241,6 +304,7 @@ def stage(tree: Path) -> None:
     write_if_changed(ESP / PROFILE_DIR / "README.TXT", "Perfil de Firefox ESR para Zenox OS.\n")
     write_if_changed(ESP / PROFILE_DIR / "compatibility.ini", build_compatibility_ini(tree))
     write_if_changed(ESP / "FIREFOX.APP", SHORTCUT)
+    stage_apulse()
     print(f"Firefox {VERSION} staged en {staged} ({copied} copiados, {skipped} sin cambios).")
 
 
@@ -254,6 +318,9 @@ def deploy(usb: Path) -> None:
     (usb / PROFILE_DIR / "startupCache").mkdir(parents=True, exist_ok=True)
     sync_tree(ESP / PROFILE_DIR, usb / PROFILE_DIR)
     copy_data(ESP / "FIREFOX.APP", usb / "FIREFOX.APP")
+    for rel in APULSE_FILES.values():
+        copy_data(ESP / "COMPAT/LINUX" / rel, usb / "COMPAT/LINUX" / rel)
+        (usb / "COMPAT/LINUX" / rel).with_name("._" + Path(rel).name).unlink(missing_ok=True)
     # macOS writes AppleDouble "._name" companions on FAT32. Firefox would read
     # defaults/pref/._zenox.js as a pref file, so remove every one we left behind.
     for folder in (usb / GUEST_DIR, usb / PROFILE_DIR):
