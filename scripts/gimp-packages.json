@@ -1,0 +1,359 @@
+[
+  {
+    "package": "gimp-data",
+    "version": "2.10.30-1ubuntu0.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gimp/gimp-data_2.10.30-1ubuntu0.1_all.deb",
+    "sha256": "4b2c1aec6a3784ee940550f7c8c1af7e164e491d61711804be5fdeff4eff70c5",
+    "size": 7596980
+  },
+  {
+    "package": "gimp",
+    "version": "2.10.30-1ubuntu0.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gimp/gimp_2.10.30-1ubuntu0.1_amd64.deb",
+    "sha256": "2e2a97986cab00715a374c10f76f9f1b0df05a7b283fa213f58a246d3884b176",
+    "size": 4921086
+  },
+  {
+    "package": "libaa1",
+    "version": "1.4p5-50build1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/aalib/libaa1_1.4p5-50build1_amd64.deb",
+    "sha256": "d280fbcb75d63b46d676a482119cb41d67aa61c0c212486ef9621140221ddbd9",
+    "size": 51906
+  },
+  {
+    "package": "libaom3",
+    "version": "3.3.0-1ubuntu0.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/aom/libaom3_3.3.0-1ubuntu0.1_amd64.deb",
+    "sha256": "e3b7e5438218e5fe9f85327dc95c2a39d10dcf6289344a75c3c5833ae14e7462",
+    "size": 1748348
+  },
+  {
+    "package": "libbabl-0.1-0",
+    "version": "1:0.1.92-1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/b/babl/libbabl-0.1-0_0.1.92-1_amd64.deb",
+    "sha256": "0685372ee1f92bf30b2fbf7117a2dea9cc39c4bbed2702e61cc66a718c107272",
+    "size": 439660
+  },
+  {
+    "package": "libbz2-1.0",
+    "version": "1.0.8-5ubuntu0.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/libbz2-1.0_1.0.8-5ubuntu0.1_amd64.deb",
+    "sha256": "2fd35bb1ac601fa1bf35da2fa08dba3541766ca791927342b5efcb18ef17aecb",
+    "size": 34524
+  },
+  {
+    "package": "libdav1d5",
+    "version": "0.9.2-1ubuntu0.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/d/dav1d/libdav1d5_0.9.2-1ubuntu0.1_amd64.deb",
+    "sha256": "8b6f76c2a254e828f6dfaff5c85e844eae5635b4a0f0ba632559bbb3ab9b42c8",
+    "size": 463076
+  },
+  {
+    "package": "libde265-0",
+    "version": "1.0.8-1ubuntu0.3",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/libd/libde265/libde265-0_1.0.8-1ubuntu0.3_amd64.deb",
+    "sha256": "380f359d4c9de0b1118e3f450a55909e1995b605988a70e442b446c121744821",
+    "size": 289760
+  },
+  {
+    "package": "libdeflate0",
+    "version": "1.10-2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdeflate/libdeflate0_1.10-2_amd64.deb",
+    "sha256": "a64f7f93a487e57e1a01404d378a8ef1428b1c6b0ecf24fc484c89b681a051c9",
+    "size": 70884
+  },
+  {
+    "package": "libexiv2-27",
+    "version": "0.27.5-3ubuntu1.3",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/e/exiv2/libexiv2-27_0.27.5-3ubuntu1.3_amd64.deb",
+    "sha256": "e022a8b13ba24aba8ba0784d5d539334e09a903cdc2ddb32f50ad38301303287",
+    "size": 842774
+  },
+  {
+    "package": "libgegl-0.4-0",
+    "version": "1:0.4.34-1build1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gegl/libgegl-0.4-0_0.4.34-1build1_amd64.deb",
+    "sha256": "27171ccdaa758ff238efecb33d1921ca0b60d402f1e0bb5b704220b9a6d9e3c0",
+    "size": 1391604
+  },
+  {
+    "package": "libgegl-common",
+    "version": "1:0.4.34-1build1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gegl/libgegl-common_0.4.34-1build1_all.deb",
+    "sha256": "2647a929f2665965aa9665a7e60c3d9cc16752abfc421b35c8bbbdb88dff0e1c",
+    "size": 865504
+  },
+  {
+    "package": "libgexiv2-2",
+    "version": "0.14.0-1build1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gexiv2/libgexiv2-2_0.14.0-1build1_amd64.deb",
+    "sha256": "7eee1f9131769e0168e277711a8864e8c2b6c10a6e4cf501c422aeb02cff1311",
+    "size": 81368
+  },
+  {
+    "package": "libgimp2.0",
+    "version": "2.10.30-1ubuntu0.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gimp/libgimp2.0_2.10.30-1ubuntu0.1_amd64.deb",
+    "sha256": "39a136a4bc99c15f3e31bf69a621415713ca11367090436ef970410aa095db01",
+    "size": 500598
+  },
+  {
+    "package": "libgomp1",
+    "version": "12.3.0-1ubuntu1~22.04.3",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/libgomp1_12.3.0-1ubuntu1~22.04.3_amd64.deb",
+    "sha256": "870c27299185a5dd4accad3b15bf82a7409fd7073cccaa8025875307da4d0ce2",
+    "size": 126570
+  },
+  {
+    "package": "libgtk2.0-0",
+    "version": "2.24.33-2ubuntu2.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gtk+2.0/libgtk2.0-0_2.24.33-2ubuntu2.1_amd64.deb",
+    "sha256": "3e7832f8ed85e6d68c5ef209af4c307836c381f86a9f4483933ed45a5b0162f5",
+    "size": 2038140
+  },
+  {
+    "package": "libgtk2.0-common",
+    "version": "2.24.33-2ubuntu2.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gtk+2.0/libgtk2.0-common_2.24.33-2ubuntu2.1_all.deb",
+    "sha256": "bbe7d8760e165f2fb528f8fd70f8e20a8a3132db504cce05a9ada5c074d7ec2d",
+    "size": 124800
+  },
+  {
+    "package": "libheif1",
+    "version": "1.12.0-2build1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/libh/libheif/libheif1_1.12.0-2build1_amd64.deb",
+    "sha256": "41c256565bef1b24bc6d499e4e02fcbb2b71a8c9d1d9405735b08db42c749d08",
+    "size": 195558
+  },
+  {
+    "package": "libilmbase25",
+    "version": "2.5.7-2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/i/ilmbase/libilmbase25_2.5.7-2_amd64.deb",
+    "sha256": "4708a25787f6d8d38d30db21d1afbae473a9a8bd69e663f5ddd341836b39ef90",
+    "size": 175194
+  },
+  {
+    "package": "libjbig0",
+    "version": "2.1-3.1ubuntu0.22.04.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/j/jbigkit/libjbig0_2.1-3.1ubuntu0.22.04.1_amd64.deb",
+    "sha256": "4666c37d8620b6d17a2d4acf2cb1459f071e74881dc490a159e90244d7a98cc6",
+    "size": 29166
+  },
+  {
+    "package": "libjson-c5",
+    "version": "0.15-3~ubuntu1.22.04.2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/j/json-c/libjson-c5_0.15-3~ubuntu1.22.04.2_amd64.deb",
+    "sha256": "5c2e5b01a03b8f185058db3946a8e01ac3750887c0a7f22dc32e49573a0c7529",
+    "size": 33454
+  },
+  {
+    "package": "libjson-glib-1.0-0",
+    "version": "1.6.6-1build1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/j/json-glib/libjson-glib-1.0-0_1.6.6-1build1_amd64.deb",
+    "sha256": "b8c0a840e8ea5aad3dbad375d7fea64cf8f734a89a12115aae3527a8514b4329",
+    "size": 69866
+  },
+  {
+    "package": "liblcms2-2",
+    "version": "2.12~rc1-2ubuntu0.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lcms2/liblcms2-2_2.12~rc1-2ubuntu0.1_amd64.deb",
+    "sha256": "4e74357c16f3b8a833dafab18aaadef6bfe5bda17730fa8afa2e85c24025a7d5",
+    "size": 158758
+  },
+  {
+    "package": "libmng2",
+    "version": "2.0.3+dfsg-3",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/libm/libmng/libmng2_2.0.3+dfsg-3_amd64.deb",
+    "sha256": "913a9edf233e155c9afc537f0ec6557cab3c78fe146c37bf1840db8d9b99d705",
+    "size": 167912
+  },
+  {
+    "package": "libmypaint-1.5-1",
+    "version": "1.6.0-2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/libm/libmypaint/libmypaint-1.5-1_1.6.0-2_amd64.deb",
+    "sha256": "d2db17c0debbbef2fda7b43ba2e92b7976d8c3855e26702097ce964b511af6e8",
+    "size": 49020
+  },
+  {
+    "package": "libmypaint-common",
+    "version": "1.6.0-2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/libm/libmypaint/libmypaint-common_1.6.0-2_all.deb",
+    "sha256": "3d796639c1c3bef5a4477dd6633a1a91bb5db632c78bd755a31625eff356eff3",
+    "size": 140472
+  },
+  {
+    "package": "libnspr4",
+    "version": "2:4.35-0ubuntu0.22.04.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nspr/libnspr4_4.35-0ubuntu0.22.04.1_amd64.deb",
+    "sha256": "b3c96e4a61675c87f8d9655109346748847d859abc95f20493159d06b5aa30ef",
+    "size": 119208
+  },
+  {
+    "package": "libnss3",
+    "version": "2:3.98-0ubuntu0.22.04.5",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nss/libnss3_3.98-0ubuntu0.22.04.5_amd64.deb",
+    "sha256": "75f3879ab9969a930b5bf4b9229345d57e2ebe310ad8ce58c9d91393d823b236",
+    "size": 1345528
+  },
+  {
+    "package": "libnuma1",
+    "version": "2.0.14-3ubuntu2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/numactl/libnuma1_2.0.14-3ubuntu2_amd64.deb",
+    "sha256": "0721c89001fbbd1ada23e89da5d60e762763c1a7b3dc814a2e9a518480a8043d",
+    "size": 22478
+  },
+  {
+    "package": "libopenexr25",
+    "version": "2.5.7-1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/o/openexr/libopenexr25_2.5.7-1_amd64.deb",
+    "sha256": "18c83b13687efdb7e3eab668496ed148f69e399dffeffe972cc63aa12dd2134c",
+    "size": 780282
+  },
+  {
+    "package": "libopenjp2-7",
+    "version": "2.4.0-6ubuntu0.5",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/libopenjp2-7_2.4.0-6ubuntu0.5_amd64.deb",
+    "sha256": "8efb91572f5f02dcb2bd7ccee580411f9065656523210ac9dfdd5b4c5f07c0b3",
+    "size": 157716
+  },
+  {
+    "package": "libpoppler-glib8",
+    "version": "22.02.0-2ubuntu0.15",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/poppler/libpoppler-glib8_22.02.0-2ubuntu0.15_amd64.deb",
+    "sha256": "f2657e5f60d251e283392178f28699c209d7f4abeeaff19c114e084d2608569b",
+    "size": 132574
+  },
+  {
+    "package": "libpoppler118",
+    "version": "22.02.0-2ubuntu0.15",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/poppler/libpoppler118_22.02.0-2ubuntu0.15_amd64.deb",
+    "sha256": "7d33df0c6e529931997b4fcd1f23a1a4ff2a4790d37dc6255089e128f7da5e0c",
+    "size": 1079190
+  },
+  {
+    "package": "libraw20",
+    "version": "0.20.2-2ubuntu2.22.04.3",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libraw/libraw20_0.20.2-2ubuntu2.22.04.3_amd64.deb",
+    "sha256": "f9a39aeb4daf56397f6f5c32d0143b8a7efe70539761ac35ae80ade626fa0d81",
+    "size": 341862
+  },
+  {
+    "package": "librsvg2-2",
+    "version": "2.52.5+dfsg-3ubuntu0.2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/librsvg/librsvg2-2_2.52.5+dfsg-3ubuntu0.2_amd64.deb",
+    "sha256": "7bde6c1a908c59456ed21c4d8b518775835dac24125e3c29805a8f1869ad68b2",
+    "size": 2973762
+  },
+  {
+    "package": "librsvg2-common",
+    "version": "2.52.5+dfsg-3ubuntu0.2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/librsvg/librsvg2-common_2.52.5+dfsg-3ubuntu0.2_amd64.deb",
+    "sha256": "047031d120290c115d54b13f183f854cabbca9790c339f803b2acdfcc6fa80e2",
+    "size": 17690
+  },
+  {
+    "package": "libtiff5",
+    "version": "4.3.0-6ubuntu0.15",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/t/tiff/libtiff5_4.3.0-6ubuntu0.15_amd64.deb",
+    "sha256": "cd2d2d7af05553cc541c0a3f46ed7c1804a1dd29e989a94ce67d0cd7eb9fcbd2",
+    "size": 185646
+  },
+  {
+    "package": "libwebp7",
+    "version": "1.2.2-2ubuntu0.22.04.2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libw/libwebp/libwebp7_1.2.2-2ubuntu0.22.04.2_amd64.deb",
+    "sha256": "c24f4ed7a866aef76652027f07376f00e5e83f308b1f2c4faa1ee6ae8b7f2cfc",
+    "size": 206268
+  },
+  {
+    "package": "libwebpdemux2",
+    "version": "1.2.2-2ubuntu0.22.04.2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libw/libwebp/libwebpdemux2_1.2.2-2ubuntu0.22.04.2_amd64.deb",
+    "sha256": "04f7631370f23050030c3180b1f6694a7d8008173d84a23a78ab8c8582a3a795",
+    "size": 9964
+  },
+  {
+    "package": "libwebpmux3",
+    "version": "1.2.2-2ubuntu0.22.04.2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libw/libwebp/libwebpmux3_1.2.2-2ubuntu0.22.04.2_amd64.deb",
+    "sha256": "9c1cbe1c06be96e91f104d48ac37058ecbc5503bea3e51bd0eb0e6da6462f140",
+    "size": 20496
+  },
+  {
+    "package": "libwmf-0.2-7",
+    "version": "0.2.12-5ubuntu1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libw/libwmf/libwmf-0.2-7_0.2.12-5ubuntu1_amd64.deb",
+    "sha256": "c7fb6956ae26b94de96f339f837ec8026823c1391e989bed915ef57cf5d015d3",
+    "size": 94250
+  },
+  {
+    "package": "libwmflite-0.2-7",
+    "version": "0.2.12-5ubuntu1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libw/libwmf/libwmflite-0.2-7_0.2.12-5ubuntu1_amd64.deb",
+    "sha256": "48232c7cd470ecdc7a9c9d4b3086b202150a9bbf3a21e5617754ca650c227b07",
+    "size": 68914
+  },
+  {
+    "package": "libx265-199",
+    "version": "3.5-2",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/x265/libx265-199_3.5-2_amd64.deb",
+    "sha256": "8cb4d8ba814357e480c48caa7afba944e9a62f26589ee6d39e498f869bf343d2",
+    "size": 1170076
+  },
+  {
+    "package": "mypaint-brushes",
+    "version": "2.0.2+ds1-1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/m/mypaint-brushes/mypaint-brushes_2.0.2+ds1-1_all.deb",
+    "sha256": "83f1520e9200b8cb0b7120f1b0b207d427aeed3dd7c45e1229f221df193a7c07",
+    "size": 1436760
+  },
+  {
+    "package": "libxml2",
+    "version": "2.9.13+dfsg-1ubuntu0.14",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxml2/libxml2_2.9.13+dfsg-1ubuntu0.14_amd64.deb",
+    "sha256": "16e395b2c52d6ab232053468febc69f0876956ec2fae357a941a2a8dab36574f",
+    "size": 765170
+  },
+  {
+    "package": "libgpm2",
+    "version": "1.20.7-10build1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gpm/libgpm2_1.20.7-10build1_amd64.deb",
+    "sha256": "84f9a6ff091e295d4b92d8c71a8a78050ed7c407350123224e21bf94e293cbab",
+    "size": 15262
+  },
+  {
+    "package": "libncurses6",
+    "version": "6.3-2ubuntu0.3",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/libncurses6_6.3-2ubuntu0.3_amd64.deb",
+    "sha256": "38f97a45931ab6f296be017344afc45e5ccbf83f24896f79625318691a9bebf8",
+    "size": 111258
+  },
+  {
+    "package": "libtinfo6",
+    "version": "6.3-2ubuntu0.3",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/libtinfo6_6.3-2ubuntu0.3_amd64.deb",
+    "sha256": "3b8dff43a31168f5020928f2ab9a97324c5b47ae708311781f6bd01306c96214",
+    "size": 104576
+  },
+  {
+    "package": "libslang2",
+    "version": "2.3.2-5ubuntu0.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/s/slang2/libslang2_2.3.2-5ubuntu0.1_amd64.deb",
+    "sha256": "0fe634252bb6b8c2f61869762b69e5e0a7a566453d83f7dc8b703cb01c92ca99",
+    "size": 467804
+  },
+  {
+    "package": "libsqlite3-0",
+    "version": "3.37.2-2ubuntu0.10",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/libsqlite3-0_3.37.2-2ubuntu0.10_amd64.deb",
+    "sha256": "8212df39c047b017e8dc72f7980527087c7e74de83fb9b56093d768058ed2f9a",
+    "size": 644938
+  },
+  {
+    "package": "gtk2-engines-pixbuf",
+    "version": "2.24.33-2ubuntu2.1",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gtk+2.0/gtk2-engines-pixbuf_2.24.33-2ubuntu2.1_amd64.deb",
+    "sha256": "9a48b68f915894f0ba0b2626e2100f2d1f4da90d0fee7d48faae970705014b47",
+    "size": 25134
+  }
+]

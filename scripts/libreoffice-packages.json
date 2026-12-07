@@ -1,0 +1,583 @@
+[
+ {
+  "package": "fonts-opensymbol",
+  "version": "2:102.12+LibO7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/fonts-opensymbol_102.12+LibO7.3.7-0ubuntu0.22.04.13_all.deb",
+  "sha256": "0331f5f5f2bc2dab113b140c572270c393e41d5e8e961d9a0af9083f82b04f7f",
+  "size": 102762
+ },
+ {
+  "package": "libabsl20210324",
+  "version": "0~20210324.2-2ubuntu0.2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/abseil/libabsl20210324_0~20210324.2-2ubuntu0.2_amd64.deb",
+  "sha256": "9bd2a979597e0ed4125a32175a860309256c5c271f8371a121f3e6e5a0595c2d",
+  "size": 385964
+ },
+ {
+  "package": "libabw-0.1-1",
+  "version": "0.1.3-1build3",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/liba/libabw/libabw-0.1-1_0.1.3-1build3_amd64.deb",
+  "sha256": "1f4a215be07d65e63e529135259094cc610d1788fc2a115dcfba98a1aee3bc2f",
+  "size": 101918
+ },
+ {
+  "package": "libassuan0",
+  "version": "2.5.5-1build1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/liba/libassuan/libassuan0_2.5.5-1build1_amd64.deb",
+  "sha256": "5a7533e3e6d9ba4f0bee94c76de4e7947da87e3cc573cbf31d7e8e0a5640d024",
+  "size": 38238
+ },
+ {
+  "package": "libavahi-client3",
+  "version": "0.8-5ubuntu5.5",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/avahi/libavahi-client3_0.8-5ubuntu5.5_amd64.deb",
+  "sha256": "4c4a1aba2bb173f2b238f34d236664a1f695ffccb56aef3abba797393f52ccac",
+  "size": 28138
+ },
+ {
+  "package": "libavahi-common3",
+  "version": "0.8-5ubuntu5.5",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/avahi/libavahi-common3_0.8-5ubuntu5.5_amd64.deb",
+  "sha256": "4a1c7c6aa1c1832e7aa703dce1c4f9b6970d7df47243d8f5352fd22b2fb2fac6",
+  "size": 23880
+ },
+ {
+  "package": "libboost-filesystem1.74.0",
+  "version": "1.74.0-14ubuntu3",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/boost1.74/libboost-filesystem1.74.0_1.74.0-14ubuntu3_amd64.deb",
+  "sha256": "1908710b20d1e224bad08cad2ef0e81f5623da8edf65f64c40664a51adf08702",
+  "size": 264432
+ },
+ {
+  "package": "libboost-iostreams1.74.0",
+  "version": "1.74.0-14ubuntu3",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/boost1.74/libboost-iostreams1.74.0_1.74.0-14ubuntu3_amd64.deb",
+  "sha256": "144d169144544d103beba7da13b6d21d6bf4335d58e753aa91bf654b4b8f39ca",
+  "size": 245050
+ },
+ {
+  "package": "libboost-locale1.74.0",
+  "version": "1.74.0-14ubuntu3",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/boost1.74/libboost-locale1.74.0_1.74.0-14ubuntu3_amd64.deb",
+  "sha256": "2e9a4d8403f250f1e9ffbd7c4871dc55924a9094d1011afd912ad867fa64ce58",
+  "size": 412654
+ },
+ {
+  "package": "libboost-thread1.74.0",
+  "version": "1.74.0-14ubuntu3",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/boost1.74/libboost-thread1.74.0_1.74.0-14ubuntu3_amd64.deb",
+  "sha256": "9a85e6397b9f6d22c76576cf134b3e9b88cdb81a87b64da3f8bd52fcc5c01b70",
+  "size": 261992
+ },
+ {
+  "package": "libbz2-1.0",
+  "version": "1.0.8-5ubuntu0.1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/libbz2-1.0_1.0.8-5ubuntu0.1_amd64.deb",
+  "sha256": "2fd35bb1ac601fa1bf35da2fa08dba3541766ca791927342b5efcb18ef17aecb",
+  "size": 34524
+ },
+ {
+  "package": "libclucene-contribs1v5",
+  "version": "2.3.3.4+dfsg-1ubuntu5",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/clucene-core/libclucene-contribs1v5_2.3.3.4+dfsg-1ubuntu5_amd64.deb",
+  "sha256": "ae63db84bab3e3f6c05eea7c1e25bf9a0b7a984eb34c725084f40d5f79a740a6",
+  "size": 96716
+ },
+ {
+  "package": "libclucene-core1v5",
+  "version": "2.3.3.4+dfsg-1ubuntu5",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/clucene-core/libclucene-core1v5_2.3.3.4+dfsg-1ubuntu5_amd64.deb",
+  "sha256": "6693e778c00b53488c2d78f4a5d73a51e22df9f52d1f5e0d07891584c66a069d",
+  "size": 529642
+ },
+ {
+  "package": "libcolamd2",
+  "version": "1:5.10.1+dfsg-4build1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/s/suitesparse/libcolamd2_5.10.1+dfsg-4build1_amd64.deb",
+  "sha256": "6893bdfcd37c2e4110f3a8de4b536b9408613d8d01b99f9a468b5fd0cf245f89",
+  "size": 18024
+ },
+ {
+  "package": "libcurl3-gnutls",
+  "version": "7.81.0-1ubuntu1.30",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/curl/libcurl3-gnutls_7.81.0-1ubuntu1.30_amd64.deb",
+  "sha256": "e3e731484718b90118b576f8d186d20a37ef9f9eff7dcc83d6f4e1976398f923",
+  "size": 286816
+ },
+ {
+  "package": "libdb5.3",
+  "version": "5.3.28+dfsg1-0.8ubuntu3",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/d/db5.3/libdb5.3_5.3.28+dfsg1-0.8ubuntu3_amd64.deb",
+  "sha256": "ce60e446c9cb0e94bb4b4d0fe4f969e772edec250deb186bacf955e4d196548b",
+  "size": 721906
+ },
+ {
+  "package": "libdconf1",
+  "version": "0.40.0-3ubuntu0.1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/d/dconf/libdconf1_0.40.0-3ubuntu0.1_amd64.deb",
+  "sha256": "8cc719e288131b7232a22d58f4c32e96f59a9ff23378a7c6f4f401eb06f99b63",
+  "size": 40498
+ },
+ {
+  "package": "libdeflate0",
+  "version": "1.10-2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libd/libdeflate/libdeflate0_1.10-2_amd64.deb",
+  "sha256": "a64f7f93a487e57e1a01404d378a8ef1428b1c6b0ecf24fc484c89b681a051c9",
+  "size": 70884
+ },
+ {
+  "package": "libe-book-0.1-1",
+  "version": "0.1.3-2build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libe/libe-book/libe-book-0.1-1_0.1.3-2build2_amd64.deb",
+  "sha256": "966c80f485ea5cf1489bd3fe87a9ec9c47ddc85a70d0e09924af0e5a7ebfc13b",
+  "size": 148470
+ },
+ {
+  "package": "libeot0",
+  "version": "0.01-5+deb13u1build0.22.04.1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libe/libeot/libeot0_0.01-5+deb13u1build0.22.04.1_amd64.deb",
+  "sha256": "e84e8ca9e7da8df16b878d550305840f3a14f5138a366d77f1ef083cd05302d7",
+  "size": 28758
+ },
+ {
+  "package": "libepubgen-0.1-1",
+  "version": "0.1.1-1ubuntu5",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libe/libepubgen/libepubgen-0.1-1_0.1.1-1ubuntu5_amd64.deb",
+  "sha256": "b3b7e13d798d63749551c6088299dd81060bafaef2831ef675d306fde832aeaf",
+  "size": 120164
+ },
+ {
+  "package": "libetonyek-0.1-1",
+  "version": "0.1.10-3build1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libe/libetonyek/libetonyek-0.1-1_0.1.10-3build1_amd64.deb",
+  "sha256": "494366ea0d4d616db4d4356f1c793aba265c4e761fcbb60f80ba0f2502248181",
+  "size": 636656
+ },
+ {
+  "package": "libexttextcat-2.0-0",
+  "version": "3.4.5-1build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libe/libexttextcat/libexttextcat-2.0-0_3.4.5-1build2_amd64.deb",
+  "sha256": "a0dd02ec9c5b0c86e21436c2b33100181f26d1f9becc3d397faffc340c4a3bc3",
+  "size": 13746
+ },
+ {
+  "package": "libgmp10",
+  "version": "2:6.2.1+dfsg-3ubuntu1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gmp/libgmp10_6.2.1+dfsg-3ubuntu1_amd64.deb",
+  "sha256": "d199a77e11701d4d620dd4f62e05740e3072dce893856ea3bbaa6ae9fa19fef1",
+  "size": 250148
+ },
+ {
+  "package": "libgnutls30",
+  "version": "3.7.3-4ubuntu1.9",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gnutls28/libgnutls30_3.7.3-4ubuntu1.9_amd64.deb",
+  "sha256": "65e08f0b5d1e620cc5cc9478cd1035f83ea752a6fae23141afd2d111a8f6c555",
+  "size": 971454
+ },
+ {
+  "package": "libgpgme11",
+  "version": "1.16.0-1.2ubuntu4.3",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gpgme1.0/libgpgme11_1.16.0-1.2ubuntu4.3_amd64.deb",
+  "sha256": "a479cb7c2347081db2b76000bc79d5a2d92886933b70964bdba07e87b23fe713",
+  "size": 136078
+ },
+ {
+  "package": "libgpgmepp6",
+  "version": "1.16.0-1.2ubuntu4.3",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gpgme1.0/libgpgmepp6_1.16.0-1.2ubuntu4.3_amd64.deb",
+  "sha256": "9d22e36b2222f4493ed1633b5cb8f11e14c07a83fe80e6b7ebb59eed8cc60474",
+  "size": 109166
+ },
+ {
+  "package": "libharfbuzz-icu0",
+  "version": "2.7.4-1ubuntu3.2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/h/harfbuzz/libharfbuzz-icu0_2.7.4-1ubuntu3.2_amd64.deb",
+  "sha256": "3092733c4b6df2f280551f694b5390f944fa4fced15392e54526d8611c6d5ab3",
+  "size": 5890
+ },
+ {
+  "package": "libhogweed6",
+  "version": "3.7.3-1build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nettle/libhogweed6_3.7.3-1build2_amd64.deb",
+  "sha256": "2402ac51ebc760799b01f3fd4933126c5eb446e5b043832601fb589f5e50c363",
+  "size": 199324
+ },
+ {
+  "package": "libhyphen0",
+  "version": "2.8.8-7build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/h/hyphen/libhyphen0_2.8.8-7build2_amd64.deb",
+  "sha256": "28bc160238de45de1edb301f303503ebf6a4c1f74282146038d8a0ba102bf478",
+  "size": 28250
+ },
+ {
+  "package": "libidn2-0",
+  "version": "2.3.2-2build1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libi/libidn2/libidn2-0_2.3.2-2build1_amd64.deb",
+  "sha256": "bc935e1871aa4a75d3f4ff549af32b7316aecfbea2200d85055878767b8398c8",
+  "size": 66396
+ },
+ {
+  "package": "libjbig0",
+  "version": "2.1-3.1ubuntu0.22.04.1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/j/jbigkit/libjbig0_2.1-3.1ubuntu0.22.04.1_amd64.deb",
+  "sha256": "4666c37d8620b6d17a2d4acf2cb1459f071e74881dc490a159e90244d7a98cc6",
+  "size": 29166
+ },
+ {
+  "package": "liblangtag1",
+  "version": "0.6.3-2ubuntu1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libl/liblangtag/liblangtag1_0.6.3-2ubuntu1_amd64.deb",
+  "sha256": "894df89f42c1cb816dadb6a42807262d8a9351da29f79d719adcdffde0454969",
+  "size": 53792
+ },
+ {
+  "package": "liblcms2-2",
+  "version": "2.12~rc1-2ubuntu0.1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lcms2/liblcms2-2_2.12~rc1-2ubuntu0.1_amd64.deb",
+  "sha256": "4e74357c16f3b8a833dafab18aaadef6bfe5bda17730fa8afa2e85c24025a7d5",
+  "size": 158758
+ },
+ {
+  "package": "libldap-2.5-0",
+  "version": "2.5.16+dfsg-0ubuntu0.22.04.2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/o/openldap/libldap-2.5-0_2.5.16+dfsg-0ubuntu0.22.04.2_amd64.deb",
+  "sha256": "b76312f703b42eb976d949581110b938a5b0bf4d9021acde0baeacd2e8942ac8",
+  "size": 182830
+ },
+ {
+  "package": "libltdl7",
+  "version": "2.4.6-15build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libt/libtool/libltdl7_2.4.6-15build2_amd64.deb",
+  "sha256": "14f150a03085bd5469242fdb8ea2a702ab5d6d2fd3497fdb70654028a4074257",
+  "size": 39582
+ },
+ {
+  "package": "libmhash2",
+  "version": "0.9.9.9-9build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/m/mhash/libmhash2_0.9.9.9-9build2_amd64.deb",
+  "sha256": "007d595daa7423b44576344b90bc818fa963a9038dd3dce8ae18bb0eb89cc951",
+  "size": 95908
+ },
+ {
+  "package": "libmwaw-0.3-3",
+  "version": "0.3.21-1build1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libm/libmwaw/libmwaw-0.3-3_0.3.21-1build1_amd64.deb",
+  "sha256": "af0de417362beaa1583af98b6354673afe1b732a9c0511eaedb55ab18870031f",
+  "size": 2374510
+ },
+ {
+  "package": "libmythes-1.2-0",
+  "version": "2:1.2.4-4build1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/m/mythes/libmythes-1.2-0_1.2.4-4build1_amd64.deb",
+  "sha256": "a9d994dffded30d7e7826f484ef1e77996b27f08e4e7a931f756dff5e404cf44",
+  "size": 9352
+ },
+ {
+  "package": "libnettle8",
+  "version": "3.7.3-1build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nettle/libnettle8_3.7.3-1build2_amd64.deb",
+  "sha256": "6da09e685e5587f8873f662b007de45f75424fb33d2c4a51837380e683d33c7e",
+  "size": 158864
+ },
+ {
+  "package": "libnghttp2-14",
+  "version": "1.43.0-1ubuntu0.5",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/libnghttp2-14_1.43.0-1ubuntu0.5_amd64.deb",
+  "sha256": "90f65947b8212c312e1b3e89602ec4821cce1ea549cab153204c8ef5e7083d26",
+  "size": 76954
+ },
+ {
+  "package": "libodfgen-0.1-1",
+  "version": "0.1.8-2build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libo/libodfgen/libodfgen-0.1-1_0.1.8-2build2_amd64.deb",
+  "sha256": "46b0f1a7e9a2fdc8b00d42a96fd3ba26b90f18a95d4767d619914196afbdb278",
+  "size": 244694
+ },
+ {
+  "package": "libopenjp2-7",
+  "version": "2.4.0-6ubuntu0.5",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/libopenjp2-7_2.4.0-6ubuntu0.5_amd64.deb",
+  "sha256": "8efb91572f5f02dcb2bd7ccee580411f9065656523210ac9dfdd5b4c5f07c0b3",
+  "size": 157716
+ },
+ {
+  "package": "liborcus-0.17-0",
+  "version": "0.17.2-2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libo/liborcus/liborcus-0.17-0_0.17.2-2_amd64.deb",
+  "sha256": "1feec34c08e0ce7853fcac23540120bf60c62c2e6eda8d737ed52a064a279b1d",
+  "size": 393264
+ },
+ {
+  "package": "liborcus-parser-0.17-0",
+  "version": "0.17.2-2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libo/liborcus/liborcus-parser-0.17-0_0.17.2-2_amd64.deb",
+  "sha256": "0025c1d0fb0e402eba6a244105dd280f09b027b95923a0fd01adaff7abc5c409",
+  "size": 106886
+ },
+ {
+  "package": "libp11-kit0",
+  "version": "0.24.0-6ubuntu0.1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/p11-kit/libp11-kit0_0.24.0-6ubuntu0.1_amd64.deb",
+  "sha256": "9d949950970a062a81051a78ec4075b8dba608f063afaa5c8752a612d139a9b5",
+  "size": 252086
+ },
+ {
+  "package": "libpoppler118",
+  "version": "22.02.0-2ubuntu0.15",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/poppler/libpoppler118_22.02.0-2ubuntu0.15_amd64.deb",
+  "sha256": "7d33df0c6e529931997b4fcd1f23a1a4ff2a4790d37dc6255089e128f7da5e0c",
+  "size": 1079190
+ },
+ {
+  "package": "libpsl5",
+  "version": "0.21.0-1.2build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libp/libpsl/libpsl5_0.21.0-1.2build2_amd64.deb",
+  "sha256": "cd29dee0eac2bdf3f944f47b3926993827dc6b3710251df76006fab2fd09f7e1",
+  "size": 58388
+ },
+ {
+  "package": "libraptor2-0",
+  "version": "2.0.15-0ubuntu4.1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/r/raptor2/libraptor2-0_2.0.15-0ubuntu4.1_amd64.deb",
+  "sha256": "53d573ee6a3f5aae01285e29992858a65dc9f77187b52e9681e9135c49f32d4a",
+  "size": 172280
+ },
+ {
+  "package": "librasqal3",
+  "version": "0.9.33-0.2ubuntu1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/r/rasqal/librasqal3_0.9.33-0.2ubuntu1_amd64.deb",
+  "sha256": "624865cf6be6b3891f0832c85ab883f95bcb7301bdcfbb980589d32b08ce7566",
+  "size": 192842
+ },
+ {
+  "package": "librdf0",
+  "version": "1.0.17-1.1ubuntu3",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/r/redland/librdf0_1.0.17-1.1ubuntu3_amd64.deb",
+  "sha256": "a7bd191ff2ac91592181a75a45487066f1044edc2317ed78dfeb222b1f491971",
+  "size": 105540
+ },
+ {
+  "package": "libreoffice-base-core",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice-base-core_7.3.7-0ubuntu0.22.04.13_amd64.deb",
+  "sha256": "41b41643e2ba5c77b868fda149ca01dfba89d27a3a307b775a7cc9d93f2670ff",
+  "size": 973808
+ },
+ {
+  "package": "libreoffice-calc",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice-calc_7.3.7-0ubuntu0.22.04.13_amd64.deb",
+  "sha256": "c2ef8133a3f7192a765aab038cc4f7fd0546ef6845829417e3e4f133e8aa740d",
+  "size": 8426196
+ },
+ {
+  "package": "libreoffice-common",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice-common_7.3.7-0ubuntu0.22.04.13_all.deb",
+  "sha256": "02c1c2562a1ad085e6a553d3ec15e4fc527859c3934e4c199378e6585df78c6e",
+  "size": 23403238
+ },
+ {
+  "package": "libreoffice-core",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice-core_7.3.7-0ubuntu0.22.04.13_amd64.deb",
+  "sha256": "a3c9b53aa8d3daaa8c4e67d72d933fb7e93df62200769d4401b008a04c251722",
+  "size": 40380044
+ },
+ {
+  "package": "libreoffice-style-colibre",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice-style-colibre_7.3.7-0ubuntu0.22.04.13_all.deb",
+  "sha256": "c328327e62ba161b2d1388206f732252ba99a8ac453911328248cb72881e64b4",
+  "size": 1293900
+ },
+ {
+  "package": "libreoffice-writer",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice-writer_7.3.7-0ubuntu0.22.04.13_amd64.deb",
+  "sha256": "c90ea7c9d529faa34c2ec51f608300a8e6d85c15ea439e465de7bbc980f60473",
+  "size": 10303098
+ },
+ {
+  "package": "librevenge-0.0-0",
+  "version": "0.0.4-6ubuntu7",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/librevenge/librevenge-0.0-0_0.0.4-6ubuntu7_amd64.deb",
+  "sha256": "4531f5bb0f100fcc4d6930d7eb8d72b1daa4984d7c078548a4fdf5b3055947aa",
+  "size": 208980
+ },
+ {
+  "package": "librtmp1",
+  "version": "2.4+20151223.gitfa8646d.1-2build4",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/r/rtmpdump/librtmp1_2.4+20151223.gitfa8646d.1-2build4_amd64.deb",
+  "sha256": "c8bdaa1e777d08888914e922f8f76441c26ee36438d3aa59161ecccc2421f77e",
+  "size": 58190
+ },
+ {
+  "package": "libsasl2-2",
+  "version": "2.1.27+dfsg2-3ubuntu1.4",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/libsasl2-2_2.1.27+dfsg2-3ubuntu1.4_amd64.deb",
+  "sha256": "e6d9e0139aa982e014fca56b6208930ab6c036a312a323ee7e18d27afd457db2",
+  "size": 53842
+ },
+ {
+  "package": "libssh-4",
+  "version": "0.9.6-2ubuntu0.22.04.9",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libs/libssh/libssh-4_0.9.6-2ubuntu0.22.04.9_amd64.deb",
+  "sha256": "de4023daec5267757c5cb9ba8208c727e3f48e5df626c23f58f350f31459a36f",
+  "size": 188190
+ },
+ {
+  "package": "libssl3",
+  "version": "3.0.2-0ubuntu1.31",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl3_3.0.2-0ubuntu1.31_amd64.deb",
+  "sha256": "b8ace115e360edf9e1da646a5a3c8f5fa8f721b9db613081a81634039b7a868e",
+  "size": 1907730
+ },
+ {
+  "package": "libsuitesparseconfig5",
+  "version": "1:5.10.1+dfsg-4build1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/s/suitesparse/libsuitesparseconfig5_5.10.1+dfsg-4build1_amd64.deb",
+  "sha256": "5e0433af3c3a5fa0c20073804fc1f73834b34dd98633ad9ff0a33a28c350830b",
+  "size": 10380
+ },
+ {
+  "package": "libtasn1-6",
+  "version": "4.18.0-4ubuntu0.2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libt/libtasn1-6/libtasn1-6_4.18.0-4ubuntu0.2_amd64.deb",
+  "sha256": "a0903b4fae3ac2548a22d8822382e6d23586e42196d83ff67e82df36cd39fc6c",
+  "size": 43618
+ },
+ {
+  "package": "libtiff5",
+  "version": "4.3.0-6ubuntu0.15",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/t/tiff/libtiff5_4.3.0-6ubuntu0.15_amd64.deb",
+  "sha256": "cd2d2d7af05553cc541c0a3f46ed7c1804a1dd29e989a94ce67d0cd7eb9fcbd2",
+  "size": 185646
+ },
+ {
+  "package": "libunistring2",
+  "version": "1.0-1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libu/libunistring/libunistring2_1.0-1_amd64.deb",
+  "sha256": "988fb59de6a0a313844277e8a6e45d3dc16f5ea75a603a46b16b936426f0ac65",
+  "size": 553602
+ },
+ {
+  "package": "libuno-cppu3",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libuno-cppu3_7.3.7-0ubuntu0.22.04.13_amd64.deb",
+  "sha256": "d47f40ec54e66c31126a38b36ca7e2ddd669c128ec3d84bc11d6a95a2b44e31f",
+  "size": 87814
+ },
+ {
+  "package": "libuno-cppuhelpergcc3-3",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libuno-cppuhelpergcc3-3_7.3.7-0ubuntu0.22.04.13_amd64.deb",
+  "sha256": "305e262a932da4a10545fe7c05f5d536072ebf5f6beede90af4f40d5ddb8260d",
+  "size": 343256
+ },
+ {
+  "package": "libuno-purpenvhelpergcc3-3",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libuno-purpenvhelpergcc3-3_7.3.7-0ubuntu0.22.04.13_amd64.deb",
+  "sha256": "7d4144cdd99f82d68d40a7f95c99eaec381c888d3b2b66795342ae36113fd9b4",
+  "size": 15798
+ },
+ {
+  "package": "libuno-sal3",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libuno-sal3_7.3.7-0ubuntu0.22.04.13_amd64.deb",
+  "sha256": "90afbb9e0d9626b4e0d9ea937e2e4fb87f6d4eff7004b9638423b901ec70a968",
+  "size": 196670
+ },
+ {
+  "package": "libuno-salhelpergcc3-3",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libuno-salhelpergcc3-3_7.3.7-0ubuntu0.22.04.13_amd64.deb",
+  "sha256": "e5cb91f8a0d7c9f0f21c0f1a7bdbfb5fb1b5ddf7c730f611b30ce2d5f8329985",
+  "size": 17012
+ },
+ {
+  "package": "libwebp7",
+  "version": "1.2.2-2ubuntu0.22.04.2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libw/libwebp/libwebp7_1.2.2-2ubuntu0.22.04.2_amd64.deb",
+  "sha256": "c24f4ed7a866aef76652027f07376f00e5e83f308b1f2c4faa1ee6ae8b7f2cfc",
+  "size": 206268
+ },
+ {
+  "package": "libwpd-0.10-10",
+  "version": "0.10.3-2build1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libw/libwpd/libwpd-0.10-10_0.10.3-2build1_amd64.deb",
+  "sha256": "d69973163c4514904c62af0be8fda73967d5fd31947b9f8f08c4bbe43db10cde",
+  "size": 209278
+ },
+ {
+  "package": "libwpg-0.3-3",
+  "version": "0.3.3-1build3",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libw/libwpg/libwpg-0.3-3_0.3.3-1build3_amd64.deb",
+  "sha256": "4ba6efcb976c9b61f3f1d96ae028e854295d4ea97d88019a84145a37b2aaec5e",
+  "size": 49942
+ },
+ {
+  "package": "libwps-0.4-4",
+  "version": "0.4.12-2build1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libw/libwps/libwps-0.4-4_0.4.12-2build1_amd64.deb",
+  "sha256": "4d3e33e9a72e7b650b1fddc81ce5b6562b705c684c5fa60540d84ade13654cc8",
+  "size": 812030
+ },
+ {
+  "package": "libxml2",
+  "version": "2.9.13+dfsg-1ubuntu0.14",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxml2/libxml2_2.9.13+dfsg-1ubuntu0.14_amd64.deb",
+  "sha256": "16e395b2c52d6ab232053468febc69f0876956ec2fae357a941a2a8dab36574f",
+  "size": 765170
+ },
+ {
+  "package": "libxmlsec1",
+  "version": "1.2.33-1build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xmlsec1/libxmlsec1_1.2.33-1build2_amd64.deb",
+  "sha256": "82bb2c8f8ef567095b3913da91901d133853719aa6495436446aae0bac732664",
+  "size": 138742
+ },
+ {
+  "package": "libxmlsec1-nss",
+  "version": "1.2.33-1build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xmlsec1/libxmlsec1-nss_1.2.33-1build2_amd64.deb",
+  "sha256": "32d4dd012cf1aa0df7dfa9497ed452f89deef7f285cd3909be8ce22d3ddb0428",
+  "size": 67688
+ },
+ {
+  "package": "libxslt1.1",
+  "version": "1.1.34-4ubuntu0.22.04.5",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxslt/libxslt1.1_1.1.34-4ubuntu0.22.04.5_amd64.deb",
+  "sha256": "5e50bc83e9365942cf63272d8a45ce71170aaf4a1a4e3c4b30f591f6194d77ef",
+  "size": 164590
+ },
+ {
+  "package": "libyajl2",
+  "version": "2.1.0-3ubuntu0.22.04.1",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/y/yajl/libyajl2_2.1.0-3ubuntu0.22.04.1_amd64.deb",
+  "sha256": "484ac805072698ef966df448b14c1d2435c117b509927cbba2d05f1407339cd7",
+  "size": 21022
+ },
+ {
+  "package": "lp-solve",
+  "version": "5.5.2.5-2build2",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lp-solve/lp-solve_5.5.2.5-2build2_amd64.deb",
+  "sha256": "79196164dd06b45fa58c10ed5d3633ec9f7972ea7a2ae2a2a2bca192a8b9fecb",
+  "size": 315164
+ },
+ {
+  "package": "uno-libs-private",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/uno-libs-private_7.3.7-0ubuntu0.22.04.13_amd64.deb",
+  "sha256": "834c896019805b5af9b386e2f1ed6e21a02e7b16476d22e500229edcbfaf2e55",
+  "size": 231852
+ },
+ {
+  "package": "ure",
+  "version": "1:7.3.7-0ubuntu0.22.04.13",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/ure_7.3.7-0ubuntu0.22.04.13_amd64.deb",
+  "sha256": "ced895d8b343763e463ecf372b053ef02a9ab5315a1eabfeb48bd42d14af6cdb",
+  "size": 1312304
+ }
+]

@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Stage Mozilla Firefox ESR (official Linux x86_64 build) for LinuxRT on Zenox OS.
+
+The unmodified Mozilla tree is placed at /compat/linux/opt/firefox on the data volume,
+with long file names (the kernel's guest VFS resolves /compat/linux paths on FAT32 and
+loads files on demand). Zenox-specific configuration is added next to it:
+
+* zenox.env                  environment read by the Linux launcher (sandbox off, ...)
+* defaults/pref/zenox.js     default prefs: software WebRender, one content process, ...
+* distribution/policies.json enterprise policies: no updates, telemetry or first-run pages
+* FIREFOX.APP                desktop shortcut on the volume root
+
+Usage:
+  python3 scripts/stage_firefox.py                 # verify, extract, stage into build/esp
+  python3 scripts/stage_firefox.py --usb /Volumes/ZENOX   # also sync changed files to the USB
+  python3 scripts/stage_firefox.py --deploy-only --usb /Volumes/ZENOX
+"""
+import argparse
+import configparser
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = "153.8.0esr"
+LOCALE = "es-MX"
+WORK = ROOT / "build/firefox-esr"
+TARBALL = WORK / "download" / f"firefox-{VERSION}.tar.xz"
+SUMS = WORK / "download" / "SHA512SUMS"
+EXTRACT = WORK / "extract"
+ESP = ROOT / "build/esp"
+GUEST_DIR = Path("COMPAT/LINUX/opt/firefox")
+PROFILE_DIR = Path("COMPAT/LINUX/tmp/ffprof")
+GUEST_EXE = "/compat/linux/opt/firefox/firefox-bin"
+GUEST_PROFILE = "/tmp/ffprof"
+
+# Zenox implements neither seccomp-bpf nor namespaces: every Firefox sandbox stays off.
+ZENOX_ENV = """\
+# Entorno de Firefox en Zenox OS (lo lee el lanzador Linux, una variable por linea).
+MOZ_DISABLE_CONTENT_SANDBOX=1
+MOZ_DISABLE_GMP_SANDBOX=1
+MOZ_DISABLE_RDD_SANDBOX=1
+MOZ_DISABLE_SOCKET_PROCESS_SANDBOX=1
+MOZ_DISABLE_UTILITY_SANDBOX=1
+MOZ_DISABLE_GPU_SANDBOX=1
+MOZ_CRASHREPORTER_DISABLE=1
+MOZ_DISABLE_AUTO_SAFE_MODE=1
+MOZ_ENABLE_WAYLAND=0
+MOZ_X11_EGL=0
+MOZ_ACCELERATED=0
+GDK_BACKEND=x11
+GTK_USE_PORTAL=0
+NO_AT_BRIDGE=1
+"""
+
+# Default prefs: few processes, eager content-process prelaunch at startup,
+# software WebRender (SWGL ships inside libxul), and no first-navigation stalls.
+ZENOX_PREFS = """\
+// Zenox OS defaults for Firefox ESR on LinuxRT.
+pref("security.sandbox.content.level", 0);
+pref("security.sandbox.socket.process.level", 0);
+pref("fission.autostart", false);
+// Launch each helper with fork+exec so Zenox can resume the parent at exec.
+pref("dom.ipc.forkserver.enable", false);
+pref("dom.ipc.processCount", 1);
+pref("dom.ipc.processCount.webIsolated", 1);
+pref("dom.ipc.processCount.privilegedabout", 1);
+pref("dom.ipc.processCount.privilegedmozilla", 1);
+pref("dom.ipc.processCount.extension", 1);
+// Pre-warm the single shared Web Content process immediately on browser launch
+// instead of blocking the very first URL navigation for cold initialization.
+pref("dom.ipc.processPrelaunch.enabled", true);
+pref("dom.ipc.processPrelaunch.delayMs", 0);
+pref("dom.ipc.keepProcessesAlive.web", 1);
+pref("browser.tabs.remote.separatePrivilegedContentProcess", false);
+pref("browser.tabs.remote.separatePrivilegedMozillaWebContentProcess", false);
+pref("browser.tabs.remote.separateFileUriProcess", false);
+pref("browser.tabs.remote.dataUriInDefaultWebProcess", true);
+pref("extensions.webextensions.remote", false);
+pref("network.process.enabled", false);
+pref("network.http.network_access_on_socket_process.enabled", false);
+pref("security.utility_pkcs11_module_process.enabled", false);
+pref("dom.vr.process.enabled", false);
+pref("media.rdd-process.enabled", false);
+pref("media.utility-process.enabled", false);
+pref("layers.gpu-process.enabled", false);
+pref("gfx.webrender.software", true);
+pref("gfx.webrender.compositor", false);
+pref("layers.acceleration.disabled", true);
+pref("gfx.x11-egl.force-disabled", true);
+pref("gfx.canvas.accelerated", false);
+pref("media.hardware-video-decoding.enabled", false);
+// With the RDD and utility processes off, the content process loads its own
+// decoders (FFVPX: VP9, AV1, Opus, AAC; libvpx) only when this is true.
+// Without it no codec is supported and YouTube says the browser can't play.
+pref("media.allow-audio-non-utility", true);
+pref("media.ffmpeg.vaapi.enabled", false);
+pref("widget.dmabuf.force-enabled", false);
+pref("browser.cache.disk.enable", false);
+pref("browser.cache.memory.enable", true);
+// Avoid first-navigation stalls on IPv6 DNS, DoH/TRR probes, OCSP, SafeBrowsing, and Captive Portal.
+pref("network.dns.disableIPv6", true);
+pref("network.dns.disablePrefetch", true);
+pref("network.dns.disablePrefetchFromHTTPS", true);
+pref("network.trr.mode", 5);
+pref("network.captive-portal-service.enabled", false);
+pref("network.connectivity-service.enabled", false);
+pref("network.prefetch-next", false);
+pref("network.http.speculative-parallel-limit", 0);
+pref("security.OCSP.enabled", 0);
+pref("browser.safebrowsing.malware.enabled", false);
+pref("browser.safebrowsing.phishing.enabled", false);
+pref("browser.safebrowsing.downloads.enabled", false);
+pref("browser.safebrowsing.downloads.remote.enabled", false);
+pref("browser.safebrowsing.blockedURIs.enabled", false);
+pref("browser.sessionstore.resume_from_crash", false);
+pref("toolkit.startup.max_resumed_crashes", -1);
+pref("browser.shell.checkDefaultBrowser", false);
+pref("browser.startup.homepage_override.mstone", "ignore");
+pref("browser.startup.page", 0);
+pref("browser.startup.homepage", "about:blank");
+pref("browser.newtabpage.enabled", false);
+pref("browser.aboutwelcome.enabled", false);
+pref("browser.ml.enable", false);
+pref("extensions.pocket.enabled", false);
+pref("datareporting.policy.dataSubmissionEnabled", false);
+pref("datareporting.healthreport.uploadEnabled", false);
+pref("toolkit.telemetry.enabled", false);
+pref("toolkit.telemetry.unified", false);
+pref("app.normandy.enabled", false);
+pref("intl.locale.requested", "es-MX");
+"""
+
+POLICIES = {
+    "policies": {
+        "DisableAppUpdate": True,
+        "DisableTelemetry": True,
+        "DisableFirefoxStudies": True,
+        "DisableSafeMode": True,
+        "DontCheckDefaultBrowser": True,
+        "DNSOverHTTPS": {"Enabled": False, "Locked": True},
+        "NoDefaultBookmarks": True,
+        "OverrideFirstRunPage": "",
+        "OverridePostUpdatePage": "",
+        # /Downloads is the Downloads folder of the Zenox volume. A pref in
+        # defaults/pref loses to firefox.js (folderList 1, loaded later), and
+        # Firefox saved to its localised fallback /compat/linux/descargas.
+        # DefaultDownloadDirectory sets only browser.download.dir; folderList 2
+        # (custom folder) is a default the user may still change.
+        "DefaultDownloadDirectory": "/Downloads",
+        "Preferences": {
+            "browser.download.folderList": {"Value": 2, "Status": "default"},
+        },
+    }
+}
+
+SHORTCUT = f"""\
+NAME=Firefox ESR
+CMD=linux runloop startx {GUEST_EXE} -profile {GUEST_PROFILE} --new-instance
+"""
+
+
+def sha512(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha512").hexdigest()
+
+
+def verify_tarball() -> None:
+    if not TARBALL.is_file() or not SUMS.is_file():
+        raise SystemExit(f"Falta {TARBALL} o {SUMS}: descarga Firefox {VERSION} primero.")
+    wanted = f" linux-x86_64/{LOCALE}/firefox-{VERSION}.tar.xz"
+    expected = next((line.split()[0] for line in SUMS.read_text().splitlines()
+                     if line.endswith(wanted)), None)
+    if expected is None or expected != sha512(TARBALL):
+        raise SystemExit("El SHA-512 del tarball no coincide con SHA512SUMS de Mozilla.")
+
+
+def extract() -> Path:
+    tree = EXTRACT / "firefox"
+    if not (tree / "libxul.so").is_file():
+        shutil.rmtree(EXTRACT, ignore_errors=True)
+        EXTRACT.mkdir(parents=True)
+        subprocess.run(["tar", "-xJf", str(TARBALL), "-C", str(EXTRACT)], check=True)
+    return tree
+
+
+def copy_data(src: Path, dst: Path) -> None:
+    """Copy bytes and mtime only: no xattrs, so no AppleDouble ._ files on FAT32."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    stat = src.stat()
+    os.utime(dst, (stat.st_atime, stat.st_mtime))
+
+
+def sync_tree(src: Path, dst: Path) -> tuple[int, int]:
+    copied = skipped = 0
+    for path in sorted(src.rglob("*")):
+        if not path.is_file() or path.name.startswith("._"):
+            continue
+        target = dst / path.relative_to(src)
+        # FAT32 stores modification times with 2-second granularity.
+        if target.is_file() and target.stat().st_size == path.stat().st_size \
+                and target.stat().st_mtime + 2 >= path.stat().st_mtime:
+            skipped += 1
+            continue
+        copy_data(path, target)
+        copied += 1
+    return copied, skipped
+
+
+def write_if_changed(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.is_file() or path.read_text() != text:
+        path.write_text(text)
+
+
+def build_compatibility_ini(tree: Path) -> str:
+    cfg = configparser.ConfigParser()
+    cfg.read(tree / "platform.ini")
+    milestone = cfg.get("Build", "Milestone", fallback=VERSION.removesuffix("esr"))
+    build_id = cfg.get("Build", "BuildID", fallback="0")
+    return (
+        "[Compatibility]\n"
+        f"LastVersion={milestone}_{build_id}/{build_id}\n"
+        "LastOSABI=Linux_x86_64-gcc3\n"
+        "LastPlatformDir=/compat/linux/opt/firefox\n"
+        "LastAppDir=/compat/linux/opt/firefox/browser\n"
+    )
+
+
+def stage(tree: Path) -> None:
+    staged = ESP / GUEST_DIR
+    copied, skipped = sync_tree(tree, staged)
+    write_if_changed(staged / "zenox.env", ZENOX_ENV)
+    write_if_changed(staged / "defaults/pref/zenox.js", ZENOX_PREFS)
+    write_if_changed(staged / "distribution/policies.json", json.dumps(POLICIES, indent=2) + "\n")
+    (ESP / PROFILE_DIR / "startupCache").mkdir(parents=True, exist_ok=True)
+    write_if_changed(ESP / PROFILE_DIR / "README.TXT", "Perfil de Firefox ESR para Zenox OS.\n")
+    write_if_changed(ESP / PROFILE_DIR / "compatibility.ini", build_compatibility_ini(tree))
+    write_if_changed(ESP / "FIREFOX.APP", SHORTCUT)
+    print(f"Firefox {VERSION} staged en {staged} ({copied} copiados, {skipped} sin cambios).")
+
+
+def deploy(usb: Path) -> None:
+    if not (usb / "EFI/BOOT").is_dir():
+        raise SystemExit(f"{usb}/EFI/BOOT no existe: ¿esta montada la USB?")
+    staged = ESP / GUEST_DIR
+    if not (staged / "libxul.so").is_file():
+        raise SystemExit("Firefox no esta staged: ejecuta make stage-firefox.")
+    copied, skipped = sync_tree(staged, usb / GUEST_DIR)
+    (usb / PROFILE_DIR / "startupCache").mkdir(parents=True, exist_ok=True)
+    sync_tree(ESP / PROFILE_DIR, usb / PROFILE_DIR)
+    copy_data(ESP / "FIREFOX.APP", usb / "FIREFOX.APP")
+    # macOS writes AppleDouble "._name" companions on FAT32. Firefox would read
+    # defaults/pref/._zenox.js as a pref file, so remove every one we left behind.
+    for folder in (usb / GUEST_DIR, usb / PROFILE_DIR):
+        for junk in folder.rglob("._*"):
+            junk.unlink(missing_ok=True)
+    (usb / "._FIREFOX.APP").unlink(missing_ok=True)
+    print(f"Deployed Firefox {VERSION} to {usb / GUEST_DIR} ({copied} copiados, {skipped} sin cambios).")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--usb", type=Path, help="volumen de datos de la USB (p. ej. /Volumes/ZENOX)")
+    parser.add_argument("--deploy-only", action="store_true", help="no re-stage; solo sincroniza a --usb")
+    args = parser.parse_args()
+    if not args.deploy_only:
+        verify_tarball()
+        stage(extract())
+    if args.usb:
+        deploy(args.usb)
+
+
+if __name__ == "__main__":
+    main()
