@@ -29,9 +29,15 @@ import json
 import os
 import shutil
 import socket
+import struct
 import subprocess
 import urllib.request
 from pathlib import Path
+
+if __package__:
+    from . import build_firefox_codecs as codecs
+else:
+    import build_firefox_codecs as codecs
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "153.8.0esr"
@@ -75,6 +81,7 @@ MOZ_ACCELERATED=0
 GDK_BACKEND=x11
 GTK_USE_PORTAL=0
 NO_AT_BRIDGE=1
+LD_LIBRARY_PATH=/opt/firefox:/lib64:/lib/x86_64-linux-gnu:/usr/lib64:/usr/lib/x86_64-linux-gnu:/lib:/usr/lib
 """
 
 # Default prefs: few processes, eager content-process prelaunch at startup,
@@ -115,7 +122,7 @@ pref("gfx.x11-egl.force-disabled", true);
 pref("gfx.canvas.accelerated", false);
 pref("media.hardware-video-decoding.enabled", false);
 // With the RDD and utility processes off, the content process loads its own
-// decoders (FFVPX: VP9, AV1, Opus, AAC; libvpx) only when this is true.
+// decoders (including FFmpeg for AAC and H.264) only when this is true.
 // Without it no codec is supported and YouTube says the browser can't play.
 pref("media.allow-audio-non-utility", true);
 pref("media.ffmpeg.vaapi.enabled", false);
@@ -294,9 +301,47 @@ def build_compatibility_ini(tree: Path) -> str:
     )
 
 
+# "Extraer aqui" in Zenox reads RPX1 entries into the current directory.
+# It flattens paths, so keep each name unique and avoid Firefox's README.
+OFFLINE_PATCH = Path("PACKAGES/FFLIVE.RPX")
+PATCH_FILES = {
+    "ffmpeg/COPYING.LGPLv2.1": "FFMPEG-LGPL.txt",
+    "ffmpeg/README.txt": "FFMPEG.txt",
+    "ffmpeg/" + codecs.ARCHIVE: codecs.ARCHIVE,
+    "ffmpeg/build_firefox_codecs.py": "build_firefox_codecs.py",
+    **{lib: lib for lib in reversed(codecs.LIBS)},
+    "zenox.env": "zenox.env",  # enable the loader path after both libraries
+}
+
+
+def stage_offline_patch(staged: Path, target: Path) -> None:
+    """Bring an existing Store installation up to date without changing its profile."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temp = target.with_suffix(".tmp")
+    try:
+        with temp.open("wb") as output:
+            output.write(struct.pack("<4sI", b"RPX1", len(PATCH_FILES)))
+            for src, leaf in PATCH_FILES.items():
+                name = leaf.encode("ascii")
+                path = staged / src
+                output.write(struct.pack("<HI", len(name), path.stat().st_size))
+                output.write(name)
+                with path.open("rb") as payload:
+                    shutil.copyfileobj(payload, output)
+        if not target.is_file() or sha256(temp) != sha256(target):
+            temp.replace(target)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 def stage(tree: Path) -> None:
+    libraries = codecs.build(WORK)
     staged = ESP / GUEST_DIR
     copied, skipped = sync_tree(tree, staged)
+    for rel in codecs.FILES:
+        target = staged / rel
+        if not target.is_file() or sha256(target) != sha256(libraries / rel):
+            copy_data(libraries / rel, target)
     write_if_changed(staged / "zenox.env", ZENOX_ENV)
     write_if_changed(staged / "defaults/pref/zenox.js", ZENOX_PREFS)
     write_if_changed(staged / "distribution/policies.json", json.dumps(POLICIES, indent=2) + "\n")
@@ -305,6 +350,7 @@ def stage(tree: Path) -> None:
     write_if_changed(ESP / PROFILE_DIR / "compatibility.ini", build_compatibility_ini(tree))
     write_if_changed(ESP / "FIREFOX.APP", SHORTCUT)
     stage_apulse()
+    stage_offline_patch(staged, ESP / OFFLINE_PATCH)
     print(f"Firefox {VERSION} staged en {staged} ({copied} copiados, {skipped} sin cambios).")
 
 
@@ -315,6 +361,12 @@ def deploy(usb: Path) -> None:
     if not (staged / "libxul.so").is_file():
         raise SystemExit("Firefox no esta staged: ejecuta make stage-firefox.")
     copied, skipped = sync_tree(staged, usb / GUEST_DIR)
+    patch = ESP / OFFLINE_PATCH
+    dest = usb / OFFLINE_PATCH
+    if patch.is_file() and (not dest.is_file() or sha256(dest) != sha256(patch)):
+        copy_data(patch, dest)
+        if sha256(dest) != sha256(patch):
+            raise SystemExit(f"Error al verificar {dest}")
     (usb / PROFILE_DIR / "startupCache").mkdir(parents=True, exist_ok=True)
     sync_tree(ESP / PROFILE_DIR, usb / PROFILE_DIR)
     copy_data(ESP / "FIREFOX.APP", usb / "FIREFOX.APP")
