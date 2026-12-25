@@ -64,7 +64,8 @@ APULSE_FILES = {
     "usr/share/doc/apulse/copyright": "usr/share/doc/apulse/copyright",
 }
 
-# Zenox implements neither seccomp-bpf nor namespaces: every Firefox sandbox stays off.
+# Compatibility profile for existing kernels. Test the protected overlay
+# separately before changing the Store payload (older kernels lack seccomp).
 ZENOX_ENV = """\
 # Entorno de Firefox en Zenox OS (lo lee el lanzador Linux, una variable por linea).
 MOZ_DISABLE_CONTENT_SANDBOX=1
@@ -334,6 +335,54 @@ def stage_offline_patch(staged: Path, target: Path) -> None:
         temp.unlink(missing_ok=True)
 
 
+def isolation_overlay(target: Path, profile: str, logging: bool = False) -> None:
+    """Write only config files into a separate test tree, never the Store RPX."""
+    if profile not in ("content", "fission"):
+        raise ValueError(profile)
+    env_lines = [
+        line
+        for line in ZENOX_ENV.splitlines()
+        if not (line.startswith("MOZ_DISABLE_") and line.endswith("_SANDBOX=1"))
+    ]
+    if logging:
+        env_lines.append("MOZ_SANDBOX_LOGGING=1")
+    env = "\n".join(env_lines) + "\n"
+
+    replacements = {
+        'pref("security.sandbox.content.level", 0);': 'pref("security.sandbox.content.level", 6);',
+        'pref("security.sandbox.socket.process.level", 0);': 'pref("security.sandbox.socket.process.level", 2);',
+        'pref("extensions.webextensions.remote", false);': 'pref("extensions.webextensions.remote", true);',
+        'pref("network.process.enabled", false);': 'pref("network.process.enabled", true);',
+        'pref("network.http.network_access_on_socket_process.enabled", false);': 'pref("network.http.network_access_on_socket_process.enabled", true);',
+        'pref("media.rdd-process.enabled", false);': 'pref("media.rdd-process.enabled", true);',
+        'pref("media.utility-process.enabled", false);': 'pref("media.utility-process.enabled", true);',
+        'pref("media.cubeb.sandbox", false);': 'pref("media.cubeb.sandbox", true);',
+    }
+    if profile == "fission":
+        replacements.update({
+            'pref("fission.autostart", false);': 'pref("fission.autostart", true);',
+            'pref("dom.ipc.processCount", 1);': 'pref("dom.ipc.processCount", 8);',
+            'pref("dom.ipc.processCount.webIsolated", 1);': 'pref("dom.ipc.processCount.webIsolated", 4);',
+            'pref("browser.tabs.remote.separatePrivilegedContentProcess", false);': 'pref("browser.tabs.remote.separatePrivilegedContentProcess", true);',
+            'pref("browser.tabs.remote.separatePrivilegedMozillaWebContentProcess", false);': 'pref("browser.tabs.remote.separatePrivilegedMozillaWebContentProcess", true);',
+            'pref("browser.tabs.remote.separateFileUriProcess", false);': 'pref("browser.tabs.remote.separateFileUriProcess", true);',
+            'pref("browser.tabs.remote.dataUriInDefaultWebProcess", true);': 'pref("browser.tabs.remote.dataUriInDefaultWebProcess", false);',
+        })
+    prefs = ZENOX_PREFS
+    for old, new in replacements.items():
+        assert old in prefs, f"Falta pref base esperada: {old}"
+        prefs = prefs.replace(old, new, 1)
+    prefs += 'pref("security.sandbox.content.force-namespace", true);\n'
+    prefs += 'pref("security.sandbox.content.read_path_whitelist", "/compat/linux/opt/firefox/,/opt/firefox/");\n'
+    if profile == "fission":
+        prefs += 'pref("fission.webContentIsolationStrategy", 1);\n'
+
+    target.mkdir(parents=True, exist_ok=False)
+    (target / "defaults/pref").mkdir(parents=True)
+    write_if_changed(target / "zenox.env", env)
+    write_if_changed(target / "defaults/pref/zenox.js", prefs)
+
+
 def stage(tree: Path) -> None:
     libraries = codecs.build(WORK)
     staged = ESP / GUEST_DIR
@@ -386,7 +435,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--usb", type=Path, help="volumen de datos de la USB (p. ej. /Volumes/ZENOX)")
     parser.add_argument("--deploy-only", action="store_true", help="no re-stage; solo sincroniza a --usb")
+    parser.add_argument("--isolation", choices=("content","fission"))
+    parser.add_argument("--overlay-dir", type=Path)
+    parser.add_argument("--sandbox-log", action="store_true")
     args = parser.parse_args()
+    if args.isolation or args.overlay_dir or args.sandbox_log:
+        if not (args.isolation and args.overlay_dir) or args.usb or args.deploy_only:
+            parser.error("Usa --isolation y --overlay-dir juntos, sin opciones de despliegue")
+        isolation_overlay(args.overlay_dir, args.isolation, args.sandbox_log)
+        return
     if not args.deploy_only:
         verify_tarball()
         stage(extract())

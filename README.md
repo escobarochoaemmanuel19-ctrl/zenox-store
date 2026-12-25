@@ -13,6 +13,16 @@ El paquete de 326 bloques añade audio AAC y video H.264. Los primeros 312 bloqu
 
 El parche conserva el perfil. Incluye dos bibliotecas de FFmpeg 7.1.6 para Linux x86-64, la configuración de arranque de Firefox, el código fuente, las instrucciones de compilación y la licencia LGPL.
 
+## Firefox aislado
+
+El bloque `0327.z` activa el aislamiento de Firefox: sandbox de contenido de nivel 6, procesos separados por sitio (Fission) y procesos propios para red, audio y video. Es un bloque añadido; los 326 anteriores no cambian. Solo lo descargan los kernels de Zenox cuyo catálogo lo incluye, porque necesita su soporte de seccomp y espacios de nombres. Los kernels anteriores siguen instalando el Firefox de siempre.
+
+Si ya tienes Firefox, arranca el kernel nuevo, abre la Store y pulsa **Actualizar**: descarga solo ese bloque y conserva el perfil. `zenox.env` y `defaults/pref/zenox.js` se sustituyen. No extraigas después `FFLIVE.RPX`: su `zenox.env` vuelve a desactivar el aislamiento.
+
+Usa más memoria que el perfil anterior porque reparte Firefox en más procesos: en QEMU abrió con 10 GB de RAM y se quedó sin memoria con 5 GB.
+
+Se genera con `python3 scripts/package_firefox_isolated.py ruta/a/zenox-store/firefox --pins kernel/src/store_catalog`.
+
 ## Paquetes
 
 | Carpeta | Aplicación | Lanzador de Zenox |
