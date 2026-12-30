@@ -1,0 +1,23 @@
+-Xmx512m
+-Xms64m
+-XX:+UseSerialGC
+-XX:TieredStopAtLevel=1
+-XX:ActiveProcessorCount=2
+-Duser.home=/tmp
+-Djava.io.tmpdir=/tmp
+-Dorg.gradle.internal.instrumentation.agent=false
+-Dorg.gradle.native=false
+"-Dorg.gradle.jvmargs=-Xmx512m -Xms64m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2"
+-jar
+/opt/gradle/lib/gradle-gradle-cli-main-9.9.4.jar
+--offline
+--no-daemon
+--no-watch-fs
+--max-workers=1
+--console=plain
+--stacktrace
+--project-cache-dir=/tmp/gradleproject
+-p
+/opt/check
+verifySdk
+--info

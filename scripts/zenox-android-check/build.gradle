@@ -1,0 +1,20 @@
+// Offline smoke test using only the JDK and the installed SDK, without AGP.
+tasks.register('verifySdk') {
+    doLast {
+        def sdk = new File(System.getenv('ANDROID_HOME'))
+        def api = new File(sdk, 'platforms/android-37.0/android.jar')
+        def temp = java.nio.file.Files.createTempDirectory('zxsdk').toFile()
+        try {
+            def src = new File(temp, 'Main.java')
+            src.text = 'public class Main extends android.app.Activity {}'
+            def compiler = javax.tools.ToolProvider.getSystemJavaCompiler()
+            assert compiler != null
+            assert compiler.run(null, null, null, '-proc:none', '-classpath', api.path,
+                    '-d', temp.path, src.path) == 0
+            assert new File(temp, 'Main.class').length() > 0
+            println 'ZXSDK Gradle compiled android.app.Activity'
+        } finally {
+            temp.deleteDir()
+        }
+    }
+}

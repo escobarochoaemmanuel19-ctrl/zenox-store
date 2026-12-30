@@ -1,0 +1,4 @@
+214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1 9571024 platform-tools_r37.0.3-linux.zip platform-tools/ opt/sdk/platform-tools
+5d9ac77fb6ff43d9da518a337b4fcf8f9097113df531d99ccefe80ef7ce8250b 63737259 build-tools_r36_linux.zip android-16/ opt/sdk/build-tools/36.0.0
+840b23e827f96e64aea4c89a1194aac3dc5f6bad37edb231c5c795d890330e8d 67281901 platform-37.0_r02.zip android-37.0/ opt/sdk/platforms/android-37.0
+c71a5ad028f8cd0ed744b0876beb0007f93d082a7ba3e215685bb2b6420da9d3 172115615 commandlinetools-linux-17093898_latest.zip cmdline-tools/ opt/cli

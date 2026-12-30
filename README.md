@@ -1,6 +1,27 @@
 # Zenox Store
 
-Paquetes de Firefox ESR, GIMP y LibreOffice para Zenox OS x86-64 con LinuxRT y un volumen de sistema FAT32. En Zenox, abre **Inicio → Apps → Store**, pulsa **Get** y después **Abrir**.
+Paquetes de Android SDK, Firefox ESR, GIMP y LibreOffice para Zenox OS x86-64 con LinuxRT y un volumen de sistema FAT32. En Zenox, abre **Inicio → Apps → Store**, pulsa **Get** y después **Abrir**.
+
+## Android SDK para Linux x86-64
+
+En un kernel de Zenox con **Android SDK** en el catálogo, instala **LinuxRT** y selecciona **Get** en la fila de Android SDK. Revisa la [licencia del SDK de Google](https://developer.android.com/studio#downloads) antes de elegir **Acepto** o **Cancelar**. Si la fila no aparece, hace falta actualizar el kernel. Copiar el archivo APP por sí solo no instala las herramientas.
+
+La descarga suma unos 448 MB. Reserva al menos 1 GB libre en el volumen de Zenox para los archivos y el espacio de trabajo. La Store comprueba las huellas de [los bloques](android/SHA256SUMS) y de [los cuatro ZIP oficiales](android/SDK.LST). Las herramientas de Google se descargan desde `dl.google.com` durante la instalación. Este repositorio contiene el lanzador, la lista de descargas, Gradle 9.9.4 con sus avisos de licencia y una prueba local.
+
+**Abrir** muestra la versión de ADB en una terminal. Se puede usar sin el IDE. El SDK incluye Platform Tools 37.0.3, Build Tools 36.0.0, la plataforma API 37 y Command-line Tools en `/opt/cli`. Android Studio, el JDK y el emulador se instalan por separado. Para ejecutar la última orden se necesita el JBR de Android Studio configurado con `ANDROID_HOME=/opt/sdk`.
+
+Ejecuta una orden por sesión de LinuxRT.
+
+```text
+linux runloop start /compat/linux/opt/sdk/platform-tools/adb version
+linux runloop start /compat/linux/opt/sdk/platform-tools/adb devices
+linux runloop start /compat/linux/opt/sdk/build-tools/36.0.0/aapt2 version
+linux runloop start /compat/linux/opt/android-studio/jbr/bin/java @/opt/gradle.args
+```
+
+La tarea sin conexión `verifySdk` compila una clase que extiende `android.app.Activity` con el archivo `android.jar` de la plataforma. La prueba termina con `BUILD SUCCESSFUL`. La generación de APK y la conexión a un teléfono requieren pruebas adicionales.
+
+Para reconstruir el paquete, descarga [Gradle 9.9.4 bin](https://downloads.gradle.org/distributions/gradle-9.9.4-bin.zip) y ejecuta `python3 scripts/package_android_sdk.py gradle-9.9.4-bin.zip salida`. El script verifica la distribución. Usa el archivo resultante `salida/SHA256SUMS` como `kernel/src/store_catalog/android.sha256` en el árbol de Zenox y publica los mismos archivos en `android/`.
 
 ## Firefox ESR 153.8.0 y los directos de YouTube
 
@@ -27,6 +48,7 @@ Se genera con `python3 scripts/package_firefox_isolated.py ruta/a/zenox-store/fi
 
 | Carpeta | Aplicación | Lanzador de Zenox |
 | --- | --- | --- |
+| android | Android SDK API 37, ADB y Gradle 9.9.4 | ANDROID.APP |
 | firefox | Firefox ESR 153.8, es-MX | FIREFOX.APP |
 | gimp | GIMP 2.10 | GIMP.APP |
 | libreoffice | LibreOffice 7.3 | LOFFICE.APP |
