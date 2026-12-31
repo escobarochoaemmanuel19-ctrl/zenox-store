@@ -1,6 +1,22 @@
 # Zenox Store
 
-Paquetes de Android SDK, Firefox ESR, GIMP y LibreOffice para Zenox OS x86-64 con LinuxRT y un volumen de sistema FAT32. En Zenox, abre **Inicio → Apps → Store**, pulsa **Get** y después **Abrir**.
+Paquetes de Android Studio, Android SDK, Firefox ESR, GIMP y LibreOffice para Zenox OS x86-64 con LinuxRT y un volumen de sistema FAT32. En Zenox, abre **Inicio → Apps → Store**, pulsa **Get** y después **Abrir**.
+
+## Android Studio con JDK 25 para Linux x86-64
+
+En Zenox abre **Inicio → Apps → Store**, instala **LinuxRT** y pulsa **Get** en la fila **Android Studio**. Revisa los [términos de Google](https://developer.android.com/studio#downloads). Si estás de acuerdo, elige **Acepto**. La descarga del IDE pesa 1.58 GB y la instalación ocupa unos 3.75 GB. Se recomienda tener 5 GB libres. Si falta la fila, actualiza el kernel de Zenox a una versión que incluya el catálogo de Studio.
+
+El IDE incluye [JetBrains Runtime](https://developer.android.com/build/jdks), un JDK con el compilador de Java. La Store instala Android Studio Rabbit 3 Patch 1 y su JDK 25.0.4.1 en una sola operación. El lanzador y la prueba de Gradle usan `/opt/android-studio/jbr`. Si faltan el compilador, la JVM o los módulos del JDK, vuelve a instalar Android Studio desde la Store.
+
+Para compilar contra la API 37 instala también **Android SDK**. Puedes instalar las dos aplicaciones en cualquier orden. El SDK contiene ADB y Gradle. El emulador de Android queda fuera de estos paquetes.
+
+El [índice](studio/STUDIO.IDX) identifica los archivos y las huellas SHA-256 de cada parte del archivo oficial de Google. La Store verifica las partes antes de descomprimirlas y escribe el lanzador al terminar. Para reconstruir el índice, descarga el [archivo oficial de Linux](https://dl.google.com/android/studio/ide-zips/2026.2.3.7/android-studio-rabbit3-patch1-linux.tar.gz) y ejecuta el siguiente comando.
+
+```sh
+python3 scripts/package_android_studio.py android-studio-rabbit3-patch1-linux.tar.gz salida
+```
+
+La receta valida el SHA-256 de la distribución completa. Publica los archivos de salida en `studio/` y copia el nuevo `SHA256SUMS` a `kernel/src/store_catalog/studio.sha256` antes de compilar Zenox.
 
 ## Android SDK para Linux x86-64
 
@@ -8,7 +24,7 @@ En un kernel de Zenox con **Android SDK** en el catálogo, instala **LinuxRT** y
 
 La descarga suma unos 448 MB. Reserva al menos 1 GB libre en el volumen de Zenox para los archivos y el espacio de trabajo. La Store comprueba las huellas de [los bloques](android/SHA256SUMS) y de [los cuatro ZIP oficiales](android/SDK.LST). Las herramientas de Google se descargan desde `dl.google.com` durante la instalación. Este repositorio contiene el lanzador, la lista de descargas, Gradle 9.9.4 con sus avisos de licencia y una prueba local.
 
-**Abrir** muestra la versión de ADB en una terminal. Se puede usar sin el IDE. El SDK incluye Platform Tools 37.0.3, Build Tools 36.0.0, la plataforma API 37 y Command-line Tools en `/opt/cli`. Android Studio, el JDK y el emulador se instalan por separado. Para ejecutar la última orden se necesita el JBR de Android Studio configurado con `ANDROID_HOME=/opt/sdk`.
+**Abrir** muestra la versión de ADB en una terminal. Se puede usar sin el IDE. El SDK incluye Platform Tools 37.0.3, Build Tools 36.0.0, la plataforma API 37 y Command-line Tools en `/opt/cli`. Para ejecutar la última orden instala **Android Studio**. La Store configura su JDK con `ANDROID_HOME=/opt/sdk`.
 
 Ejecuta una orden por sesión de LinuxRT.
 
@@ -48,6 +64,7 @@ Se genera con `python3 scripts/package_firefox_isolated.py ruta/a/zenox-store/fi
 
 | Carpeta | Aplicación | Lanzador de Zenox |
 | --- | --- | --- |
+| studio | Android Studio Rabbit 3 Patch 1 con JDK 25 | STUDIO.APP |
 | android | Android SDK API 37, ADB y Gradle 9.9.4 | ANDROID.APP |
 | firefox | Firefox ESR 153.8, es-MX | FIREFOX.APP |
 | gimp | GIMP 2.10 | GIMP.APP |
