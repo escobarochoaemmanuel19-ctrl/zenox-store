@@ -2,6 +2,10 @@
 
 Paquetes de Android Studio, Android SDK, Firefox ESR, GIMP y LibreOffice para Zenox OS x86-64 con LinuxRT y un volumen de sistema FAT32. En Zenox, abre **Inicio → Apps → Store**, pulsa **Get** y después **Abrir**.
 
+## Games Stores
+
+Con LinuxRT instalado, abre **Inicio → Apps → Games Stores** en una versión de Zenox que incluya el catálogo de juegos. Elige [Neon Run](neon/), [Luna 9](luna/) o [Cumbre](cumbre/), pulsa **Get** y después **Jugar**. Los tres son juegos originales de Windows x64 adaptados al empaquetarlos. Consulta los [controles, código y límites de compatibilidad](scripts/games_stores/).
+
 ## Android Studio con JDK 25 para Linux x86-64
 
 En Zenox abre **Inicio → Apps → Store**, instala **LinuxRT** y pulsa **Get** en la fila **Android Studio**. Revisa los [términos de Google](https://developer.android.com/studio#downloads). Si estás de acuerdo, elige **Acepto**. La descarga del IDE pesa 1.58 GB y la instalación ocupa unos 3.75 GB. Se recomienda tener 5 GB libres. Si falta la fila, actualiza el kernel de Zenox a una versión que incluya el catálogo de Studio.
